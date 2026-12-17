@@ -84,7 +84,10 @@ const Girls: React.FC = () => {
   const { u, vertical, width, height } = useLayout();
   const enter = pop(frame, 54, 13, 120);
   const ratio = H.cutoutSize.h / H.cutoutSize.w;
-  const w = vertical ? 1010 * u : 860 * u;
+  // fotka je useknutá zleva (sako) i zprava (zrzka) → na výšku přes celou šířku,
+  // na šířku přiražené k pravému okraji a levá hrana rozmazaná do pozadí
+  const bleed = 16 * u;
+  const w = vertical ? width + 2 * bleed : 860 * u;
   const h = w * ratio;
   // během dárků v D se na výšku trochu stáhnou dolů, ať je místo
   const down = vertical
@@ -95,7 +98,7 @@ const Girls: React.FC = () => {
         clamp,
       ) * u
     : 0;
-  const breathe = 1 + 0.012 * Math.sin(frame / 9);
+  const breathe = 1.012 + 0.012 * Math.sin(frame / 9); // nikdy pod 1 → okraje neodjedou
   // „pohled“ při pointě – krátké nakročení k divákovi
   const lean = spring({
     frame: frame - 82,
@@ -103,9 +106,9 @@ const Girls: React.FC = () => {
     config: { damping: 7, stiffness: 220 },
   });
   const leanK = frame >= 82 ? Math.sin(Math.min(1, lean) * Math.PI) * 0.06 : 0;
-  const left = vertical ? (width - w) / 2 : width - w - 40 * u;
+  const left = vertical ? -bleed : width - w + bleed;
   const top =
-    height - h + (1 - enter) * h * 1.05 + down + (vertical ? 40 : 30) * u;
+    height - h + (1 - enter) * h * 1.05 + down + (vertical ? 210 : 30) * u;
   return (
     <div
       style={{
@@ -115,13 +118,23 @@ const Girls: React.FC = () => {
         width: w,
         height: h,
         transform: `scale(${breathe + leanK}) ${shake(frame, 82, u, "lean")}`,
-        transformOrigin: "50% 30%",
+        transformOrigin: vertical ? "50% 30%" : "100% 30%",
         filter: `drop-shadow(0 ${10 * u}px ${30 * u}px rgba(120,6,66,.28))`,
       }}
     >
       <Img
         src={staticFile(H.cutout)}
-        style={{ width: "100%", height: "100%" }}
+        style={{
+          width: "100%",
+          height: "100%",
+          ...(vertical
+            ? {}
+            : {
+                maskImage: "linear-gradient(90deg, transparent 0%, #000 9%)",
+                WebkitMaskImage:
+                  "linear-gradient(90deg, transparent 0%, #000 9%)",
+              }),
+        }}
       />
     </div>
   );
