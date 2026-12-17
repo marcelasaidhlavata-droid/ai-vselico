@@ -99,4 +99,64 @@ export const brand = {
     platforms: "Spotify · Apple Podcasts · YouTube", // ZÁSTUPNÉ – ověřit, kde podcast běží
     disclaimer: "Všechno může a nemusí být pravda. Ve jménu humoru.",
   },
+
+  /** Vánoční soutěž „Bylas letos hodná?“ (zena.aktualne.cz/bylas-letos-hodna) – vizuál podle banneru */
+  hodna: {
+    colors: {
+      bg: "#F9AFD4", // růžové pozadí banneru
+      hot: "#F2228A", // nadpis
+      plum: "#780642", // ručně psaný podtitul
+      purple: "#8F2E9E",
+      ink: "#2A0A1C",
+      green: "#01B19C",
+      red: "#FC2742",
+    },
+    /** proužek dole na banneru (zleva doprava) */
+    strip: ["#FF8424", "#FA293F", "#FEE4ED", "#FF5FB2", "#8F6ED7", "#3BC9EC"],
+    /** holky vyříznuté z fotky (průhledné PNG) */
+    cutout: "prskavky/holky-cutout.png",
+    cutoutSize: { w: 853, h: 1054 },
+    music: {
+      file: "prskavky/audio/happy-happy.mp3", // 120 BPM
+      startSec: 0,
+      volume: 0.5,
+      bells: "prskavky/audio/jingle-bells.mp3", // vygenerované rolničky na dobu
+      bellsVolume: 0.32,
+    },
+    copy: {
+      listTitle: "SEZNAM HODNÝCH",
+      list: ["nezlobila jsem", "nenadávala jsem", "nepila prosecco"],
+      shrug: "Nám je to úplně jedno!",
+      naughtyA: "VÝHRY ROZDÁVÁME",
+      naughtyB: "I TĚM ZLOBIVÝM.",
+      offerA: "Předplať si Prskavky na HeroHero za 239 Kč/měs.",
+      offerB: "a automaticky hraješ o výhry!",
+      cta: "Jdu si pro dárek",
+      url: "herohero.co/prskavky",
+      deadline: "Soutěž trvá do 30. 12. 2026",
+    },
+    /** Výhry – krátké hlášky podle nadpisů na stránce soutěže */
+    prizes: [
+      {
+        name: "ŽIVINA",
+        quip: "Aby to doma mělo pořádnou šťávu.",
+        color: "#01B19C",
+      },
+      {
+        name: "ALENSA",
+        quip: "Abys konečně prokoukla všechny red flags.",
+        color: "#8F6ED7",
+      },
+      {
+        name: "OC ZLIČÍN",
+        quip: "Na něco, co nepotřebuješ, ale musíš mít.",
+        color: "#FF8424",
+      },
+      {
+        name: "POHLREICH",
+        quip: "Online kurz až k tobě domů. Teda skoro.",
+        color: "#FA293F",
+      },
+    ],
+  },
 };
